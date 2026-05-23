@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Merge Tool</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+    }
+    .page {
+      max-width: 680px;
+      margin: 40px auto;
+      padding: 24px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 28px;
+    }
+    p {
+      margin: 12px 0 24px;
+      color: #4b5563;
+    }
+    input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+    button {
+      cursor: pointer;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .message {
+      margin-top: 18px;
+      color: #111827;
+      line-height: 1.5;
+    }
+    .message a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Merge Images and PDFs</h1>
+    <p>Select JPEG, PNG, or PDF files and create a single combined PDF. Files are appended in the order you choose them.</p>
+
+    <form id="mergeForm">
+      <input id="filesInput" type="file" name="files" multiple accept="application/pdf,image/*" />
+      <button type="submit">Create merged PDF</button>
+    </form>
+
+    <div id="status" class="message"></div>
+    <div id="result" class="message"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
