@@ -22,6 +22,9 @@ app.post('/merge', upload.array('files', 50), async (req, res) => {
     }
 
     const outputPdf = await PDFDocument.create();
+    // Standard page size to fit images into (A4 in PDF points)
+    const PAGE_WIDTH = 595; // points (~210mm)
+    const PAGE_HEIGHT = 842; // points (~297mm)
 
     for (const file of req.files) {
       const originalName = file.originalname.toLowerCase();
@@ -38,16 +41,26 @@ app.post('/merge', upload.array('files', 50), async (req, res) => {
       if (isImage) {
         const imageBuffer = await shrinkImage(file.buffer);
         const metadata = await sharp(imageBuffer).metadata();
+
         const image = metadata.format === 'png'
           ? await outputPdf.embedPng(imageBuffer)
           : await outputPdf.embedJpg(imageBuffer);
 
-        const page = outputPdf.addPage([image.width, image.height]);
+        // Fit image into a standard page while keeping aspect ratio and centering
+        const imgWidth = image.width;
+        const imgHeight = image.height;
+        const scale = Math.min(PAGE_WIDTH / imgWidth, PAGE_HEIGHT / imgHeight, 1);
+        const drawWidth = imgWidth * scale;
+        const drawHeight = imgHeight * scale;
+        const x = (PAGE_WIDTH - drawWidth) / 2;
+        const y = (PAGE_HEIGHT - drawHeight) / 2;
+
+        const page = outputPdf.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
         page.drawImage(image, {
-          x: 0,
-          y: 0,
-          width: image.width,
-          height: image.height,
+          x,
+          y,
+          width: drawWidth,
+          height: drawHeight,
         });
 
         continue;
